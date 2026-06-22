@@ -39,15 +39,14 @@ parser.serializeTask(task); // '(A) 2011-03-02 Call Mom +family @phone due:2011-
 
 ### Working with a document via storage adapters
 
-The `TodoTxtService` wires a storage adapter to the parser. Use the in-memory
-adapter for tests and the file-system adapter for real files:
+The `TodoTxtService` wires a storage adapter to the parser. The core ships the
+in-memory adapter for tests and ephemeral use. For real files, install the
+file-system adapter from
+[`@oliverlorenz/lib-todotxt-filesystem-adapter`](https://github.com/oliverlorenz/lib-todotxt-filesystem-adapter):
 
 ```ts
-import {
-  TodoTxtService,
-  InMemoryTodoTxtStorage,
-  FileSystemTodoTxtStorage,
-} from '@oliverlorenz/lib-todotxt';
+import { TodoTxtService, InMemoryTodoTxtStorage } from '@oliverlorenz/lib-todotxt';
+import { FileSystemTodoTxtStorage } from '@oliverlorenz/lib-todotxt-filesystem-adapter';
 
 // In-memory (tests / ephemeral use)
 const memoryService = TodoTxtService.createInstance(
@@ -111,11 +110,15 @@ core (domain + parser)   ── depends on ──▶   TodoTxtStorage (port)
 - **Domain:** `Task`, `TaskList` — immutable, framework-agnostic.
 - **Core:** `TodoTxtParser` — pure text ↔ domain conversion, no dependencies.
 - **Port:** `TodoTxtStorage` — `read()` / `write()` of raw text.
-- **Adapters:** `InMemoryTodoTxtStorage`, `FileSystemTodoTxtStorage`.
+- **Adapters:** `InMemoryTodoTxtStorage` (shipped here). The file-system adapter
+  lives in its own package,
+  [`@oliverlorenz/lib-todotxt-filesystem-adapter`](https://github.com/oliverlorenz/lib-todotxt-filesystem-adapter),
+  so the core stays free of I/O.
 - **Application:** `TodoTxtService` — orchestrates the port and the parser.
 
-To add a new backend (e.g. WebDAV), implement `TodoTxtStorage` and pass it to
-`TodoTxtService.createInstance(...)`; the core stays unchanged.
+To add a new backend (e.g. WebDAV), implement `TodoTxtStorage` in a separate
+package and pass it to `TodoTxtService.createInstance(...)`; the core stays
+unchanged.
 
 ## Supported todo.txt features
 
