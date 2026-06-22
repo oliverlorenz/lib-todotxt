@@ -7,6 +7,6 @@ export { TodoTxtParser } from './parser';
 
 export type { TodoTxtStorage } from './storage';
 
-export { InMemoryTodoTxtStorage, FileSystemTodoTxtStorage } from './adapters';
+export { InMemoryTodoTxtStorage } from './adapters';
 
 export { TodoTxtService } from './todo-txt';
