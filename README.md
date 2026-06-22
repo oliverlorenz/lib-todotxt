@@ -42,11 +42,11 @@ parser.serializeTask(task); // '(A) 2011-03-02 Call Mom +family @phone due:2011-
 The `TodoTxtService` wires a storage adapter to the parser. The core ships the
 in-memory adapter for tests and ephemeral use. For real files, install the
 file-system adapter from
-[`@oliverlorenz/lib-todotxt-filesystem-port`](https://github.com/oliverlorenz/lib-todotxt-filesystem-port):
+[`@oliverlorenz/lib-todotxt-filesystem-adapter`](https://github.com/oliverlorenz/lib-todotxt-filesystem-adapter):
 
 ```ts
 import { TodoTxtService, InMemoryTodoTxtStorage } from '@oliverlorenz/lib-todotxt';
-import { FileSystemTodoTxtStorage } from '@oliverlorenz/lib-todotxt-filesystem-port';
+import { FileSystemTodoTxtStorage } from '@oliverlorenz/lib-todotxt-filesystem-adapter';
 
 // In-memory (tests / ephemeral use)
 const memoryService = TodoTxtService.createInstance(
@@ -112,7 +112,7 @@ core (domain + parser)   ── depends on ──▶   TodoTxtStorage (port)
 - **Port:** `TodoTxtStorage` — `read()` / `write()` of raw text.
 - **Adapters:** `InMemoryTodoTxtStorage` (shipped here). The file-system adapter
   lives in its own package,
-  [`@oliverlorenz/lib-todotxt-filesystem-port`](https://github.com/oliverlorenz/lib-todotxt-filesystem-port),
+  [`@oliverlorenz/lib-todotxt-filesystem-adapter`](https://github.com/oliverlorenz/lib-todotxt-filesystem-adapter),
   so the core stays free of I/O.
 - **Application:** `TodoTxtService` — orchestrates the port and the parser.
 
