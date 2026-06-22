@@ -29,6 +29,7 @@
     "lint:readme": "node scripts/lint-readme.mjs",
     "lint:publint": "publint",
     "lint:attw": "attw --pack .",
+    "ci:audit": "npm audit --omit=dev --audit-level=high",
     "lint": "npm run lint:eslint && npm run lint:prettier && npm run lint:types && npm run lint:knip && npm run lint:md && npm run lint:readme && npm run lint:publint",
     "postinstall": "npx husky init",
     "prepare": "husky",
