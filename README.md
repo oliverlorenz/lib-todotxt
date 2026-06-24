@@ -66,6 +66,30 @@ const open = guaranteed.active().byContext('store');
 await fileService.save(open);
 ```
 
+### Reacting to changes
+
+Every storage adapter exposes `onChanged(listener)`. The listener fires for writes
+made through the adapter and — where the adapter can observe it — for external
+changes to the backing store. It returns an `Unsubscribe` function.
+
+```ts
+import { InMemoryTodoTxtStorage } from '@oliverlorenz/lib-todotxt';
+import type { TodoTxtChangeListener } from '@oliverlorenz/lib-todotxt';
+
+const storage = InMemoryTodoTxtStorage.createInstance();
+
+const listener: TodoTxtChangeListener = (content) => {
+  // content is the new raw text, or undefined if the document was removed
+  console.log('todo.txt changed:', content);
+};
+
+const unsubscribe = storage.onChanged(listener);
+
+await storage.write('Buy milk @store'); // listener fires with 'Buy milk @store'
+
+unsubscribe(); // stop receiving notifications
+```
+
 ### Immutable domain model
 
 `Task` and `TaskList` are immutable. Every mutating operation returns a new
@@ -109,7 +133,8 @@ core (domain + parser)   ── depends on ──▶   TodoTxtStorage (port)
 
 - **Domain:** `Task`, `TaskList` — immutable, framework-agnostic.
 - **Core:** `TodoTxtParser` — pure text ↔ domain conversion, no dependencies.
-- **Port:** `TodoTxtStorage` — `read()` / `write()` of raw text.
+- **Port:** `TodoTxtStorage` — `read()` / `write()` of raw text, plus
+  `onChanged()` to subscribe to content changes.
 - **Adapters:** `InMemoryTodoTxtStorage` (shipped here). The file-system adapter
   lives in its own package,
   [`@oliverlorenz/lib-todotxt-filesystem-adapter`](https://github.com/oliverlorenz/lib-todotxt-filesystem-adapter),
