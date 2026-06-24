@@ -1,3 +1,13 @@
+## [3.0.0](https://github.com/oliverlorenz/lib-todotxt/compare/v2.0.0...v3.0.0) (2026-06-24)
+
+### ⚠ BREAKING CHANGES
+
+* add onChanged subscription to TodoTxtStorage port (#15)
+
+### Features
+
+* add onChanged subscription to TodoTxtStorage port ([#15](https://github.com/oliverlorenz/lib-todotxt/issues/15)) ([7555289](https://github.com/oliverlorenz/lib-todotxt/commit/755528945b90f09167458bc897341207d2c90acd)), closes [#14](https://github.com/oliverlorenz/lib-todotxt/issues/14)
+
 ## [2.0.0](https://github.com/oliverlorenz/lib-todotxt/compare/v1.0.0...v2.0.0) (2026-06-22)
 
 ### ⚠ BREAKING CHANGES
