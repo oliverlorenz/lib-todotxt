@@ -1,3 +1,9 @@
+## [3.0.1](https://github.com/oliverlorenz/lib-todotxt/compare/v3.0.0...v3.0.1) (2026-06-24)
+
+### Bug Fixes
+
+* export TodoTxtChangeListener and Unsubscribe from package root ([#17](https://github.com/oliverlorenz/lib-todotxt/issues/17)) ([36d3c4b](https://github.com/oliverlorenz/lib-todotxt/commit/36d3c4bf396283adfd9034c6bb844e64c492dc43)), closes [#16](https://github.com/oliverlorenz/lib-todotxt/issues/16)
+
 ## [3.0.0](https://github.com/oliverlorenz/lib-todotxt/compare/v2.0.0...v3.0.0) (2026-06-24)
 
 ### ⚠ BREAKING CHANGES
