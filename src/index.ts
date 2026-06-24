@@ -5,7 +5,7 @@ export { TaskList } from './task-list';
 
 export { TodoTxtParser } from './parser';
 
-export type { TodoTxtStorage } from './storage';
+export type { TodoTxtStorage, TodoTxtChangeListener, Unsubscribe } from './storage';
 
 export { InMemoryTodoTxtStorage } from './adapters';
 
