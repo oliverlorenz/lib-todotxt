@@ -1,4 +1,18 @@
 /**
+ * Listener invoked whenever the stored todo.txt content changes.
+ *
+ * @param content - The new raw content, or `undefined` when the document was
+ *   removed from the backing store.
+ */
+export type TodoTxtChangeListener = (content: string | undefined) => void;
+
+/**
+ * Cancels a previously registered {@link TodoTxtChangeListener}. Calling it more
+ * than once is a no-op.
+ */
+export type Unsubscribe = () => void;
+
+/**
  * Driven (secondary) port for reading and writing the **raw** todo.txt text.
  *
  * @remarks
@@ -23,4 +37,15 @@ export interface TodoTxtStorage {
    * @param content - The full document content to persist.
    */
   write(content: string): Promise<void>;
+
+  /**
+   * Subscribes to content changes. The listener fires both for writes made
+   * through this adapter and for external changes to the backing store (e.g. a
+   * file edited on disk or a remote document updated out of band), as far as the
+   * concrete adapter can observe them.
+   *
+   * @param listener - Called with the new content on every change.
+   * @returns A function that removes the listener.
+   */
+  onChanged(listener: TodoTxtChangeListener): Unsubscribe;
 }
