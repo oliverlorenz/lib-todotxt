@@ -1,1 +1,1 @@
-export { TodoTxtParser } from './todo-txt.parser';
+export { TodoTxtParser } from './todo-txt.parser.js';

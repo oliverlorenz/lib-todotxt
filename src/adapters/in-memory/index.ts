@@ -1,1 +1,1 @@
-export { InMemoryTodoTxtStorage } from './in-memory-storage.adapter';
+export { InMemoryTodoTxtStorage } from './in-memory-storage.adapter.js';

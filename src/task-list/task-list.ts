@@ -1,4 +1,4 @@
-import type { Priority, Task } from '../task';
+import type { Priority, Task } from '../task/index.js';
 
 /**
  * Immutable collection of {@link Task} entities representing a full todo.txt

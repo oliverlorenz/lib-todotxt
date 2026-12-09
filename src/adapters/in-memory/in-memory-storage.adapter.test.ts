@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { InMemoryTodoTxtStorage } from './in-memory-storage.adapter';
+import { InMemoryTodoTxtStorage } from './in-memory-storage.adapter.js';
 
 describe('InMemoryTodoTxtStorage', () => {
   it('returns undefined when created empty', async () => {

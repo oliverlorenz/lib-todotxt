@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { Task } from './task';
-import type { TaskProps } from './task.types';
+import { Task } from './task.js';
+import type { TaskProps } from './task.types.js';
 
 const baseProps: TaskProps = {
   completed: false,

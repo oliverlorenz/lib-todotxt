@@ -1,7 +1,7 @@
-import { TodoTxtParser } from '../parser';
+import { TodoTxtParser } from '../parser/index.js';
 
-import type { TodoTxtStorage } from '../storage';
-import type { TaskList } from '../task-list';
+import type { TodoTxtStorage } from '../storage/index.js';
+import type { TaskList } from '../task-list/index.js';
 
 /**
  * Application service that orchestrates the storage port and the parser to
