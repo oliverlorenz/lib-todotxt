@@ -1,3 +1,4 @@
+import { describe, expect, it, vi } from 'vitest';
 import { InMemoryTodoTxtStorage } from './in-memory-storage.adapter';
 
 describe('InMemoryTodoTxtStorage', () => {
@@ -31,7 +32,7 @@ describe('InMemoryTodoTxtStorage', () => {
 
   it('notifies a subscribed listener with the new content on write', async () => {
     const storage = InMemoryTodoTxtStorage.createInstance();
-    const listener = jest.fn();
+    const listener = vi.fn();
     storage.onChanged(listener);
 
     await storage.write('Buy milk');
@@ -42,8 +43,8 @@ describe('InMemoryTodoTxtStorage', () => {
 
   it('notifies all subscribed listeners on write', async () => {
     const storage = InMemoryTodoTxtStorage.createInstance();
-    const first = jest.fn();
-    const second = jest.fn();
+    const first = vi.fn();
+    const second = vi.fn();
     storage.onChanged(first);
     storage.onChanged(second);
 
@@ -55,7 +56,7 @@ describe('InMemoryTodoTxtStorage', () => {
 
   it('stops notifying a listener after it unsubscribes', async () => {
     const storage = InMemoryTodoTxtStorage.createInstance();
-    const listener = jest.fn();
+    const listener = vi.fn();
     const unsubscribe = storage.onChanged(listener);
 
     unsubscribe();
@@ -66,8 +67,8 @@ describe('InMemoryTodoTxtStorage', () => {
 
   it('keeps other listeners subscribed when one unsubscribes', async () => {
     const storage = InMemoryTodoTxtStorage.createInstance();
-    const stays = jest.fn();
-    const leaves = jest.fn();
+    const stays = vi.fn();
+    const leaves = vi.fn();
     storage.onChanged(stays);
     const unsubscribe = storage.onChanged(leaves);
 
@@ -86,7 +87,7 @@ describe('InMemoryTodoTxtStorage', () => {
 
   it('tolerates calling the unsubscribe function more than once', async () => {
     const storage = InMemoryTodoTxtStorage.createInstance();
-    const listener = jest.fn();
+    const listener = vi.fn();
     const unsubscribe = storage.onChanged(listener);
 
     unsubscribe();

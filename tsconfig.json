@@ -2,7 +2,7 @@
   "compilerOptions": {
     "target": "es2016" ,
     "module": "commonjs" ,
-    "types": ["node", "jest"] ,
+    
     "rootDir": "./src" ,
     "outDir": "./dist" ,
     "esModuleInterop": true ,
@@ -26,5 +26,6 @@
       }
     ]
   },
+  "include": ["src/**/*.ts"],
   "exclude": ["**/*.test.ts", "node_modules"]
 }

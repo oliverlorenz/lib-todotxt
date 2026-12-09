@@ -1,3 +1,4 @@
+import { describe, expect, it } from 'vitest';
 import { TaskList } from './task-list';
 import { buildMockTask } from '../task/task.mocks';
 
