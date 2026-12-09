@@ -1,3 +1,10 @@
+## [3.0.2](https://github.com/oliverlorenz/lib-todotxt/compare/v3.0.1...v3.0.2) (2026-12-09)
+
+### Bug Fixes
+
+* **deps:** bump markdown-it and markdownlint-cli2 ([#41](https://github.com/oliverlorenz/lib-todotxt/issues/41)) ([bdaf800](https://github.com/oliverlorenz/lib-todotxt/commit/bdaf80001971ea6d54e12f346b08c06ae7af8e53))
+* set package.json license to MIT to match the LICENSE file ([#55](https://github.com/oliverlorenz/lib-todotxt/issues/55)) ([32723aa](https://github.com/oliverlorenz/lib-todotxt/commit/32723aa754b0bfc3baf2c538d4e9926d9e626143)), closes [#46](https://github.com/oliverlorenz/lib-todotxt/issues/46)
+
 ## [3.0.1](https://github.com/oliverlorenz/lib-todotxt/compare/v3.0.0...v3.0.1) (2026-06-24)
 
 ### Bug Fixes
