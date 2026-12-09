@@ -1,3 +1,4 @@
+import { describe, expect, it } from 'vitest';
 import { Task } from './task';
 import type { TaskProps } from './task.types';
 

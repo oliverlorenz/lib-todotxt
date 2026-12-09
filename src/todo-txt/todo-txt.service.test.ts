@@ -1,4 +1,5 @@
-import { mockReset } from 'jest-mock-extended';
+import { beforeEach, describe, expect, it } from 'vitest';
+import { mockReset } from 'vitest-mock-extended';
 
 import { TodoTxtService } from './todo-txt.service';
 import { mockTodoTxtStorage } from './todo-txt.mocks';
