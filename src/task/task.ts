@@ -1,4 +1,4 @@
-import type { DateString, Metadata, Priority, TaskProps } from './task.types';
+import type { DateString, Metadata, Priority, TaskProps } from './task.types.js';
 
 /**
  * Immutable domain entity representing a single todo.txt task.

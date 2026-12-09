@@ -1,10 +1,10 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { mockReset } from 'vitest-mock-extended';
 
-import { TodoTxtService } from './todo-txt.service';
-import { mockTodoTxtStorage } from './todo-txt.mocks';
-import { TaskList } from '../task-list';
-import { buildMockTask } from '../task/task.mocks';
+import { TodoTxtService } from './todo-txt.service.js';
+import { mockTodoTxtStorage } from './todo-txt.mocks.js';
+import { TaskList } from '../task-list/index.js';
+import { buildMockTask } from '../task/task.mocks.js';
 
 describe('TodoTxtService', () => {
   let service: TodoTxtService;

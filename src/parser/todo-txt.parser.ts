@@ -1,7 +1,7 @@
-import { TaskList } from '../task-list';
-import { Task } from '../task';
+import { TaskList } from '../task-list/index.js';
+import { Task } from '../task/index.js';
 
-import type { DateString, Priority } from '../task';
+import type { DateString, Priority } from '../task/index.js';
 
 const COMPLETED_PATTERN = /^x\s+/;
 const PRIORITY_PATTERN = /^\(([A-Z])\)(?:\s+|$)/;

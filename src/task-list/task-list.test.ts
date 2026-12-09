@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { TaskList } from './task-list';
-import { buildMockTask } from '../task/task.mocks';
+import { TaskList } from './task-list.js';
+import { buildMockTask } from '../task/task.mocks.js';
 
 describe('TaskList', () => {
   const homeChore = buildMockTask({ projects: ['home'], contexts: ['weekend'], priority: 'A' });

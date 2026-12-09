@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import { TodoTxtParser } from './todo-txt.parser';
-import { Task } from '../task';
-import { TaskList } from '../task-list';
+import { TodoTxtParser } from './todo-txt.parser.js';
+import { Task } from '../task/index.js';
+import { TaskList } from '../task-list/index.js';
 
 describe('TodoTxtParser', () => {
   let parser: TodoTxtParser;

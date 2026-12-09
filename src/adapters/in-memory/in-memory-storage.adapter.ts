@@ -1,4 +1,4 @@
-import type { TodoTxtChangeListener, TodoTxtStorage, Unsubscribe } from '../../storage';
+import type { TodoTxtChangeListener, TodoTxtStorage, Unsubscribe } from '../../storage/index.js';
 
 /**
  * In-memory implementation of the {@link TodoTxtStorage} port.

@@ -1,5 +1,5 @@
-import { Task } from './task';
-import type { Priority } from './task.types';
+import { Task } from './task.js';
+import type { Priority } from './task.types.js';
 
 /**
  * Builds a {@link Task} fixture for tests with sensible defaults that can be
