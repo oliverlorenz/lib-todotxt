@@ -16,6 +16,8 @@ npm install @oliverlorenz/lib-todotxt
 
 ## Usage
 
+This package is ESM-only. Use `import`, not `require`.
+
 ### Parsing and serializing a single task
 
 ```ts
@@ -153,3 +155,10 @@ unchanged.
 - Projects (`+project`)
 - Contexts (`@context`)
 - Arbitrary `key:value` metadata (repeated keys keep all values)
+
+## Migrating to 4.0
+
+Version 4.0 ships the package as ESM-only. The public API is unchanged.
+
+- Use `import { TodoTxtParser } from '@oliverlorenz/lib-todotxt'`; `require()` of a CommonJS build is no longer supported.
+- CommonJS code can load it with a dynamic `import()` (or `require()` on Node 22.12 or newer).
